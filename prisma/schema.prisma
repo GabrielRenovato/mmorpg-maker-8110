@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Project { id String @default(cuid()) name String description String? createdAt DateTime @default(now()) updatedAt DateTime @default(now()) scripts Script[] sprites Sprite[] audios Audio[] maps Map[] items Item[] quests Quest[] classes CharacterClass[] gameConfig GameConfig?
+}
+
+model Script { id String @default(cuid()) name String sourceCode String projectId String project Project @relation(fields: [projectId], references: [id], onDelete: Cascade) actorTemplates ActorTemplate[] quests Quest[]
+}
+
+model Sprite { id String @default(cuid()) name String imageUrl String width Int height Int frameCount Int frameRate Int projectId String project Project @relation(fields: [projectId], references: [id], onDelete: Cascade) actorTemplates ActorTemplate[] items Item[]
+}
+
+model Audio { id String @default(cuid()) name String fileUrl String type String duration Float projectId String project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model Map { id String @default(cuid()) name String width Int height Int tileSize Int tileData String backgroundMusicId String? projectId String project Project @relation(fields: [projectId], references: [id], onDelete: Cascade) actorInstances ActorInstance[]
+}
+
+model ActorTemplate { id String @default(cuid()) name String type String spriteId String? scriptId String? isHostile Boolean baseHealth Int baseMana Int baseAttack Int baseDefense Int movementSpeed Float projectId String project Project @relation(fields: [projectId], references: [id], onDelete: Cascade) sprite Sprite? @relation(fields: [spriteId], references: [id]) script Script? @relation(fields: [scriptId], references: [id]) instances ActorInstance[]
+}
+
+model ActorInstance { id String @default(cuid()) mapId String actorTemplateId String x Float y Float name String? map Map @relation(fields: [mapId], references: [id], onDelete: Cascade) actorTemplate ActorTemplate @relation(fields: [actorTemplateId], references: [id])
+}
+
+model Item { id String @default(cuid()) name String description String type String spriteId String? consumable Boolean stackable Boolean maxStackSize Int price Int effectValue String? projectId String project Project @relation(fields: [projectId], references: [id], onDelete: Cascade) sprite Sprite? @relation(fields: [spriteId], references: [id]) questObjectives QuestObjective[]
+}
+
+model Quest { id String @default(cuid()) title String description String experienceReward Int goldReward Int itemRewardId String? scriptId String? isMainQuest Boolean projectId String project Project @relation(fields: [projectId], references: [id], onDelete: Cascade) script Script? @relation(fields: [scriptId], references: [id]) objectives QuestObjective[]
+}
+
+model QuestObjective { id String @default(cuid()) questId String description String targetType String targetId String? requiredAmount Int currentAmount Int quest Quest @relation(fields: [questId], references: [id], onDelete: Cascade) item Item? @relation(fields: [targetId], references: [id])
+}
+
+model CharacterClass { id String @default(cuid()) name String description String baseHealth Int baseMana Int baseAttack Int baseDefense Int growthHealth Int growthMana Int growthAttack Int growthDefense Int projectId String project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model GameConfig { id String @default(cuid()) projectId String startMapId String startX Int startY Int maxPartySize Int projectId String project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}

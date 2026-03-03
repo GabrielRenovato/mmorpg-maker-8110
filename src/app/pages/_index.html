@@ -1,0 +1,84 @@
+<!-- _index.html -->
+<main class="min-h-screen bg-slate-950 text-slate-50 font-sans selection:bg-indigo-500 selection:text-white">
+  <!-- Hero Section -->
+  <section class="relative px-6 py-20 lg:px-8 text-center overflow-hidden">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(45rem_50rem_at_top,theme(colors.indigo.900/40),transparent)]"></div>
+    
+    <h1 class="text-4xl font-bold tracking-tight sm:text-6xl mb-6 text-white">
+      Build Your <span class="text-indigo-400">MMORPG</span> in Minutes
+    </h1>
+    <p class="mt-6 text-lg leading-8 text-slate-300 max-w-2xl mx-auto">
+      The world's most accessible 2D MMORPG engine. Designed so that anyone—even with zero coding experience—can create vast, multiplayer worlds.
+    </p>
+    <div class="mt-10 flex items-center justify-center gap-x-6">
+      <p-button 
+        label="Start Creating" 
+        [routerLink]="['/dashboard']" 
+        [rounded]="true" 
+        size="large"
+        severity="contrast"
+        aria-label="Navigate to dashboard to start creating a game"
+      ></p-button>
+      <a [routerLink]="['/landing']" class="text-sm font-semibold leading-6 text-slate-300 hover:text-white transition-colors">
+        Learn more <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-24 sm:py-32 bg-slate-900/50">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl lg:text-center">
+        <h2 class="text-base font-semibold leading-7 text-indigo-400">Everything you need</h2>
+        <p class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl text-white">
+          Create without limits
+        </p>
+        <p class="mt-6 text-lg leading-8 text-slate-400">
+          We provide the tools. You provide the imagination. From map design to complex quest logic, it's all here.
+        </p>
+      </div>
+      
+      <div class="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-none">
+        <dl class="grid max-w-xl grid-cols-1 gap-x-8 gap-y-10 lg:max-w-none lg:grid-cols-2">
+          @for (feature of features(); track feature.id) &#123;
+            <div class="relative pl-16">
+              <dt class="text-base font-semibold leading-7 text-white">
+                <div class="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600">
+                  <i class="pi text-white text-xl" [class]="feature.icon"></i>
+                </div>
+                {{ feature.title }}
+              </dt>
+              <dd class="mt-2 text-base leading-7 text-slate-400">
+                {{ feature.description }}
+              </dd>
+            </div>
+          &#125;
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="relative isolate -z-10 mt-32 sm:mt-40">
+    <div class="absolute inset-x-0 top-1/2 -z-10 -translate-y-1/2 bg-[radial-gradient(45rem_50rem_at_top,theme(colors.indigo.900/40),transparent)]"></div>
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Ready to build your world?
+        </h2>
+        <p class="mx-auto mt-6 max-w-xl text-lg leading-8 text-slate-300">
+          Join thousands of creators using the easiest engine on the market.
+        </p>
+        <div class="mt-10 flex items-center justify-center gap-x-6">
+           <p-button 
+            label="Get Started Now" 
+            [routerLink]="['/dashboard']" 
+            [rounded]="true" 
+            size="large"
+            aria-label="Get started with the game engine"
+          ></p-button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

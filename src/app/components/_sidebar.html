@@ -1,0 +1,45 @@
+<aside [class]="collapsed() ? 'w-16' : 'w-64'" class="fixed left-0 top-0 h-full bg-gray-900 border-r border-white/10 flex flex-col transition-all duration-300 z-40 shadow-2xl">
+  <!-- Header -->
+  <div class="flex items-center justify-between h-16 px-4 border-b border-white/10 flex-shrink-0">
+    @if (!collapsed()) &#123;
+      <a routerLink="/" class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+          <span class="text-white font-bold text-xs">M</span>
+        </div>
+        <span class="text-white font-semibold text-base">mmorpg-maker-8110</span>
+      </a>
+    &#125;
+    <button (click)="toggleCollapse()" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors ml-auto" aria-label="Toggle sidebar">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Nav Links -->
+  <nav class="flex-1 overflow-y-auto py-4 px-2 flex flex-col gap-1">
+          <a routerLink="/" routerLinkActive="bg-indigo-600 text-white" [routerLinkActiveOptions]="&#123;exact:true&#125;" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-300 hover:bg-white/10 hover:text-white transition-colors text-sm font-medium">
+            <span class="w-5 h-5 flex-shrink-0 opacity-80">◈</span>
+            @if (!collapsed()) &#123; <span>Home</span> &#125;
+          </a>
+          <a routerLink="/landing" routerLinkActive="bg-indigo-600 text-white" [routerLinkActiveOptions]="&#123;exact:false&#125;" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-300 hover:bg-white/10 hover:text-white transition-colors text-sm font-medium">
+            <span class="w-5 h-5 flex-shrink-0 opacity-80">◈</span>
+            @if (!collapsed()) &#123; <span>Landing</span> &#125;
+          </a>
+          <a routerLink="/dashboard" routerLinkActive="bg-indigo-600 text-white" [routerLinkActiveOptions]="&#123;exact:false&#125;" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-300 hover:bg-white/10 hover:text-white transition-colors text-sm font-medium">
+            <span class="w-5 h-5 flex-shrink-0 opacity-80">◈</span>
+            @if (!collapsed()) &#123; <span>Dashboard</span> &#125;
+          </a>
+          <a routerLink="/editor" routerLinkActive="bg-indigo-600 text-white" [routerLinkActiveOptions]="&#123;exact:false&#125;" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-300 hover:bg-white/10 hover:text-white transition-colors text-sm font-medium">
+            <span class="w-5 h-5 flex-shrink-0 opacity-80">◈</span>
+            @if (!collapsed()) &#123; <span>Editor</span> &#125;
+          </a>
+  </nav>
+
+  <!-- Footer -->
+  <div class="px-4 py-3 border-t border-white/10">
+    @if (!collapsed()) &#123;
+      <p class="text-gray-500 text-xs">© 2025 mmorpg-maker-8110</p>
+    &#125;
+  </div>
+</aside>
